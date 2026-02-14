@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be My Valentine?</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #ffe6e6; /* Soft pink background */
+            text-align: center;
+            overflow: hidden;
+        }
+
+        #main-container {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        h1 {
+            color: #d63384;
+            margin-bottom: 2rem;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        #yes-btn {
+            background-color: #ff4d6d;
+            color: white;
+        }
+
+        #yes-btn:hover {
+            transform: scale(1.1);
+            background-color: #ff758f;
+        }
+
+        #no-btn {
+            background-color: #6c757d;
+            color: white;
+            position: absolute; /* Needed for the jumping effect */
+        }
+
+        #gif-container {
+            display: none; /* Hidden by default */
+        }
+
+        .tenor-gif-embed {
+            max-width: 400px;
+            margin: 0 auto;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="main-container">
+        <div id="question-content">
+            <h1>Will you be my valentine? ❤️</h1>
+            <div class="buttons">
+                <button id="yes-btn" onclick="celebrate()">Yes</button>
+                <button id="no-btn" onmouseover="moveButton()" onclick="moveButton()">No</button>
+            </div>
+        </div>
+
+        <div id="gif-container">
+            <h1>Yay! Happy Valentine's Day! 🥰</h1>
+            <div class="tenor-gif-embed" data-postid="2313827382029791821" data-share-method="host" data-aspect-ratio="1" data-width="100%">
+                <a href="https://tenor.com/view/cat-kiss-catkiss-cat-kiss-cat-kissing-gif-2313827382029791821">Cat Kiss GIF</a>
+                from <a href="https://tenor.com/search/cat-gifs">Cat GIFs</a>
+            </div>
+            <script type="text/javascript" async src="https://tenor.com/embed.js"></script>
+        </div>
+    </div>
+
+    <script>
+        function moveButton() {
+            const btn = document.getElementById('no-btn');
+            
+            // Calculate random positions within the window
+            // We subtract button width/height so it stays within the screen
+            const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+            
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+
+        function celebrate() {
+            // Hide the question and buttons
+            document.getElementById('question-content').style.display = 'none';
+            // Show the GIF container
+            document.getElementById('gif-container').style.display = 'block';
+            // Optional: change background to something more festive
+            document.body.style.backgroundColor = '#ffccd5';
+        }
+    </script>
+
+</body>
+</html>
